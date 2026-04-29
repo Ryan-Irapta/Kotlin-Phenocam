@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Phenocam</string>
+    <string name="total_area_default">Total: 0.00 cm² (0 leaves)</string>
+    <string name="scan_next_leaf">Scan Next Leaf</string>
+    <string name="save_plant_csv">Save Plant CSV</string>
+    <string name="tally_format">Total: %1$s cm² (%2$d leaves)</string>
+    <string name="overlay_mask_description">Green pixel overlay mask</string>
+    <string name="next_leaf">Next Leaf</string>
+    <string name="save_plant">Save Plant</string>
+    <string name="sampled_color_label">Sampled Color:</string>
+    <string name="btn_sample_color">Sample Leaf Color</string>
+    <string name="btn_cancel_sample">Cancel Sampling</string>
+    <string name="app_logo_description">PhenoCam app logo</string>
+    <string name="landing_subtitle">Measure leaf area with AR</string>
+    <string name="btn_start_measuring">Start Measuring</string>
+</resources>

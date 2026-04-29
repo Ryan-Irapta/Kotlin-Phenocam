@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/ux_fragment"
+        android:name="com.google.ar.sceneform.ux.ArFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ImageView
+        android:id="@+id/overlay_mask"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/overlay_mask_description" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Color swatch: shows the sampled leaf color -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sampled_color_label"
+                android:textColor="@android:color/white"
+                android:background="#88000000"
+                android:padding="4dp"
+                android:textSize="14sp"/>
+
+            <!-- This square shows the actual sampled color -->
+            <View
+                android:id="@+id/color_swatch"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="8dp"
+                android:background="#FF00FF00"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_tally"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/total_area_default"
+            android:textSize="18sp"
+            android:textColor="@android:color/white"
+            android:background="#88000000"
+            android:padding="8dp"/>
+
+        <!-- NEW: Sample color mode toggle button -->
+        <Button
+            android:id="@+id/btn_sample_color"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_sample_color" />
+
+        <Button
+            android:id="@+id/btn_next_leaf"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/next_leaf" />
+
+        <Button
+            android:id="@+id/btn_save_plant"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/save_plant" />
+
+    </LinearLayout>
+</FrameLayout>
