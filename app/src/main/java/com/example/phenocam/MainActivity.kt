@@ -51,8 +51,6 @@ class MainActivity : AppCompatActivity() {
     private val storagePermissionCode = 100
 
     companion object {
-        // FIX 2 & 3: Single source of truth for CSV header —
-        // eliminates redundant local variables in both save functions
         private const val CSV_HEADER = "Timestamp,Leaf_Count,Total_Area_cm2\n"
         private const val CSV_FILE_NAME = "PhenoCam_Data.csv"
     }
@@ -125,7 +123,6 @@ class MainActivity : AppCompatActivity() {
                 lifecycleScope.launch(Dispatchers.IO) {
                     try {
                         val hsvValues = sampleCenterPixelHsv(image)
-                        image.close()
 
                         sampledLowerHsv = Scalar(
                             (hsvValues[0] - 15.0).coerceAtLeast(0.0),
@@ -154,7 +151,6 @@ class MainActivity : AppCompatActivity() {
                         }
                     } catch (e: Exception) {
                         e.printStackTrace()
-                        image.close()
                         withContext(Dispatchers.Main) {
                             Toast.makeText(
                                 this@MainActivity,
@@ -162,6 +158,8 @@ class MainActivity : AppCompatActivity() {
                                 Toast.LENGTH_SHORT
                             ).show()
                         }
+                    } finally {
+                        image.close()
                     }
                 }
             } else {
@@ -178,7 +176,6 @@ class MainActivity : AppCompatActivity() {
                         val totalAreaCm2 = totalAreaMm2 / 100.0
 
                         withContext(Dispatchers.Main) {
-                            image.close()
                             currentLeafAreaCm2 = totalAreaCm2
                             Toast.makeText(
                                 this@MainActivity,
@@ -318,9 +315,11 @@ class MainActivity : AppCompatActivity() {
 
             runOnUiThread { createMaskOverlay(mask, contourMat) }
 
-            hierarchy.release()
+            // FIX: release each contour only once
             contours.forEach { it.release() }
-            significantContours.forEach { it.release() }
+            // Do NOT call significantContours.forEach { it.release() } – they are already released above
+
+            hierarchy.release()
 
             Core.countNonZero(mask)
         } finally {
@@ -404,7 +403,6 @@ class MainActivity : AppCompatActivity() {
             } else {
                 resolver.insert(collection, contentValues)?.let { newUri ->
                     resolver.openOutputStream(newUri)?.use { outputStream ->
-                        // FIX 2: Uses companion constant — no redundant local variable
                         outputStream.write(CSV_HEADER.toByteArray())
                         outputStream.write(csvRow.toByteArray())
                     }
@@ -437,7 +435,6 @@ class MainActivity : AppCompatActivity() {
             val file = File(downloadsDir, CSV_FILE_NAME)
             val isNewFile = !file.exists()
             val writer = FileWriter(file, true)
-
             if (isNewFile) writer.append(CSV_HEADER)
             writer.append(csvRow)
             writer.flush()
