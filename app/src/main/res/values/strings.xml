@@ -3,14 +3,78 @@
     <string name="total_area_default">Total: 0.00 cm² (0 leaves)</string>
     <string name="scan_next_leaf">Scan Next Leaf</string>
     <string name="save_plant_csv">Save Plant CSV</string>
-    <string name="tally_format">Total: %1$s cm² (%2$d leaves)</string>
     <string name="overlay_mask_description">Green pixel overlay mask</string>
     <string name="next_leaf">Next Leaf</string>
     <string name="save_plant">Save Plant</string>
     <string name="sampled_color_label">Sampled Color:</string>
     <string name="btn_sample_color">Sample Leaf Color</string>
-    <string name="btn_cancel_sample">Cancel Sampling</string>
     <string name="app_logo_description">PhenoCam app logo</string>
     <string name="landing_subtitle">Measure leaf area with AR</string>
     <string name="btn_start_measuring">Start Measuring</string>
+
+    <string name="app_subtitle">Leaf Area Measurement Tool</string>
+
+    <string name="label_step1">STEP 1 — SELECT CROP TYPE</string>
+    <string name="label_step2">STEP 2 — UPLOAD LEAF PHOTO</string>
+    <string name="label_step3">STEP 3 — SAMPLE LEAF COLOR</string>
+    <string name="label_step4">STEP 4 — MEASURE</string>
+    <string name="label_tally">RUNNING TOTAL</string>
+
+    <string name="photo_placeholder_icon">🌿</string>
+    <string name="photo_placeholder_text">Tap Upload to select a photo</string>
+    <string name="photo_placeholder_hint">Make sure the ₱2 coin is visible in the photo</string>
+    <string name="photo_preview_description">Uploaded leaf photo preview</string>
+    <string name="overlay_description">Green pixel overlay and contour detection</string>
+
+    <string name="coin_detected">✓ Coin Detected</string>
+
+    <string name="btn_upload_photo">Upload Leaf Photo</string>
+    <string name="btn_measure">Measure Leaf Area</string>
+
+    <string name="swatch_label">Sampled</string>
+
+    <string name="result_label">LEAF AREA</string>
+    <string name="result_default">— cm²</string>
+    <string name="pixel_count_default">Green pixels: —</string>
+
+    <string name="error_opencv_failed">OpenCV Initialization Failed</string>
+    <string name="error_no_photo_selected">No photo selected</string>
+    <string name="error_upload_first">Please upload a photo first</string>
+    <string name="error_select_crop">Please select a crop type first</string>
+    <string name="error_measure_first">Please measure a leaf first</string>
+    <string name="error_no_data">No data to save</string>
+    <string name="error_photo_load_failed">Failed to load photo</string>
+    <string name="error_sampling_failed">Color sampling failed</string>
+    <string name="error_measurement_failed">Measurement failed. Please try again</string>
+    <string name="error_save_failed">Failed to write CSV</string>
+    <string name="error_storage_permission">Storage permission required to save CSV</string>
+
+    <string name="toast_photo_loaded">Photo loaded! Now sample the leaf color or tap Measure</string>
+    <string name="toast_color_sampled">Color sampled! HSV: (%1$d, %2$d, %3$d)\nNow tap Measure</string>
+    <string name="toast_measurement_done">Leaf area: %1$s cm²</string>
+    <string name="toast_leaf_saved">Saved! Ready for the next leaf</string>
+    <string name="toast_saved">Saved to Downloads folder</string>
+
+    <string name="hint_tap_leaf_to_sample">Tap directly on the leaf in the photo to sample its color</string>
+
+    <string name="btn_measuring">Measuring…</string>
+    <string name="btn_cancel_sample">Cancel Sampling</string>
+
+    <string name="result_area_format">%1$s cm²</string>
+    <string name="result_pixel_format">Green pixels: %1$d</string>
+
+    <string name="dialog_coin_not_found_title">Coin Not Detected</string>
+    <string name="dialog_coin_not_found_message">The ₱20 coin could not be found in the photo.\n\nPlease make sure:\n• The coin is fully visible in the frame\n• The coin is not covered by the leaf\n• The photo is well lit\n\nTap Retake Photo to try again.</string>
+    <string name="dialog_retake">Retake Photo</string>
+    <string name="dialog_cancel">Cancel</string>
+
+    <string name="tally_format">Total: %1$s cm² (%2$d leaves)</string>
+
+    <string name="landing_how_to_use">HOW TO USE</string>
+    <string name="landing_step1">1. Place leaf flat on a dark backing board</string>
+    <string name="landing_step2">2. Place a ₱2 coin beside the leaf</string>
+    <string name="landing_step3">3. Take a photo and upload it to the app</string>
+    <string name="landing_step4">4. Sample the leaf color then tap Measure</string>
+    <string name="landing_step5">5. Save your results to CSV</string>
+    <string name="app_version">PhenoCam v1.0</string>
 </resources>

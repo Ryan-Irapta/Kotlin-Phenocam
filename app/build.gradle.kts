@@ -10,7 +10,6 @@ android {
     defaultConfig {
         applicationId = "com.example.phenocam"
         minSdk = 24
-        // FIX 1: Updated targetSdk to the latest Android version
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
@@ -37,7 +36,6 @@ android {
 }
 
 dependencies {
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -46,7 +44,7 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-    implementation("com.gorisse.thomas.sceneform:sceneform:1.23.0")
     implementation(project(":opencv"))
+
     implementation(libs.kotlinx.coroutines.android)
 }

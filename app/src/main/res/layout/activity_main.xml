@@ -1,82 +1,304 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/ux_fragment"
-        android:name="com.google.ar.sceneform.ux.ArFragment"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
-    <ImageView
-        android:id="@+id/overlay_mask"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@android:color/transparent"
-        android:contentDescription="@string/overlay_mask_description" />
+    android:layout_height="match_parent"
+    android:background="#F5F7F2"
+    tools:context=".MainActivity">
 
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Color swatch: shows the sampled leaf color -->
-        <LinearLayout
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#2D5A27"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_subtitle"
+            android:textSize="13sp"
+            android:textColor="#7A9E76"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
             android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_step1"
+            android:textSize="12sp"
+            android:textColor="#7A9E76"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+        <Spinner
+            android:id="@+id/spinner_crop_type"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/spinner_background"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_step2"
+            android:textSize="12sp"
+            android:textColor="#7A9E76"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:background="@drawable/photo_preview_background"
+            android:layout_marginBottom="8dp">
+
+
+            <LinearLayout
+                android:id="@+id/layout_placeholder"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/photo_placeholder_icon"
+                    android:textSize="48sp"
+                    android:layout_marginBottom="8dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/photo_placeholder_text"
+                    android:textSize="14sp"
+                    android:textColor="#7A9E76"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/photo_placeholder_hint"
+                    android:textSize="11sp"
+                    android:textColor="#A8C4A4"
+                    android:gravity="center"
+                    android:layout_marginTop="4dp"/>
+
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/iv_photo_preview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:visibility="gone"
+                android:contentDescription="@string/photo_preview_description"/>
+
+            <!-- Green overlay drawn on top of photo after measurement -->
+            <ImageView
+                android:id="@+id/iv_overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:visibility="gone"
+                android:contentDescription="@string/overlay_description"/>
+
+            <TextView
+                android:id="@+id/tv_coin_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="8dp"
+                android:text="@string/coin_detected"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/badge_background"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:visibility="gone"/>
+
+        </FrameLayout>
+
+        <Button
+            android:id="@+id/btn_upload_photo"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/btn_upload_photo"
+            android:backgroundTint="#2D5A27"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Step 3: Color Sampling -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_step3"
+            android:textSize="12sp"
+            android:textColor="#7A9E76"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginBottom="8dp">
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btn_sample_color"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="@string/btn_sample_color"
+                android:backgroundTint="#4A7C42"
+                android:textColor="#FFFFFF"
+                android:layout_marginEnd="8dp"/>
+
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <View
+                    android:id="@+id/color_swatch"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/color_swatch_background"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/swatch_label"
+                    android:textSize="9sp"
+                    android:textColor="#7A9E76"
+                    android:gravity="center"
+                    android:layout_marginTop="2dp"/>
+
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_step4"
+            android:textSize="12sp"
+            android:textColor="#7A9E76"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
+
+        <Button
+            android:id="@+id/btn_measure"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/btn_measure"
+            android:backgroundTint="#1A3D17"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Result Card — hidden until measurement is done -->
+        <LinearLayout
+            android:id="@+id/layout_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/result_card_background"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/sampled_color_label"
-                android:textColor="@android:color/white"
-                android:background="#88000000"
-                android:padding="4dp"
-                android:textSize="14sp"/>
+                android:text="@string/result_label"
+                android:textSize="11sp"
+                android:textColor="#7A9E76"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp"/>
 
-            <!-- This square shows the actual sampled color -->
-            <View
-                android:id="@+id/color_swatch"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_marginStart="8dp"
-                android:background="#FF00FF00"/>
+            <TextView
+                android:id="@+id/tv_leaf_area_result"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/result_default"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="#2D5A27"/>
+
+            <TextView
+                android:id="@+id/tv_pixel_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/pixel_count_default"
+                android:textSize="11sp"
+                android:textColor="#A8C4A4"
+                android:layout_marginTop="2dp"/>
+
         </LinearLayout>
+
+        <!-- Tally Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/label_tally"
+            android:textSize="12sp"
+            android:textColor="#7A9E76"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp"/>
 
         <TextView
             android:id="@+id/tv_tally"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/total_area_default"
-            android:textSize="18sp"
-            android:textColor="@android:color/white"
-            android:background="#88000000"
-            android:padding="8dp"/>
+            android:textSize="16sp"
+            android:textColor="#2D5A27"
+            android:textStyle="bold"
+            android:background="@drawable/tally_background"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"/>
 
-        <!-- NEW: Sample color mode toggle button -->
-        <Button
-            android:id="@+id/btn_sample_color"
-            android:layout_width="wrap_content"
+        <!-- Action Buttons Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/btn_sample_color" />
+            android:orientation="horizontal"
+            android:layout_marginBottom="32dp">
 
-        <Button
-            android:id="@+id/btn_next_leaf"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/next_leaf" />
+            <Button
+                android:id="@+id/btn_next_leaf"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="@string/next_leaf"
+                android:backgroundTint="#4A7C42"
+                android:textColor="#FFFFFF"
+                android:layout_marginEnd="8dp"/>
 
-        <Button
-            android:id="@+id/btn_save_plant"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/save_plant" />
+            <Button
+                android:id="@+id/btn_save_plant"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:backgroundTint="#2D5A27"
+                android:textColor="#FFFFFF"
+                android:text="@string/save_plant"/>
 
+        </LinearLayout>
     </LinearLayout>
-</FrameLayout>
+
+</ScrollView>
